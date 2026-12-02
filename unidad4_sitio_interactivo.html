@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 4 | Gestión de almacenes y cadena de suministro</title>
+<style>
+:root{--navy:#102a43;--blue:#1f5f8b;--teal:#168a83;--gold:#e5a93d;--ink:#183247;--muted:#63788a;--paper:#f4f7fa;--card:#fff;--line:#dce5ec;--lav:#7866a8;--coral:#d97961}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#102a43,#1f5f8b 65%,#168a83);color:white;padding:26px max(22px,calc((100% - 1180px)/2)) 30px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.08em;font-size:.78rem;text-transform:uppercase;color:#d9edf5}.pill{border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;font-size:.78rem;color:#e8f5fa}
+.hero{padding:45px 0 26px;max-width:900px}.eyebrow{color:#aee6df;text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:.76rem}.hero h1{font-size:clamp(2.1rem,5vw,4.2rem);line-height:1.04;margin:12px 0 16px;max-width:850px}.hero p{max-width:720px;color:#e3edf5;font-size:1.08rem;margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:var(--gold);color:#182b3b}.btn.ghost{background:#ffffff18;border:1px solid #ffffff55;color:white}
+.layout{max-width:1180px;margin:auto;padding:24px 20px 70px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px}
+nav{position:sticky;top:14px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 24px #17324b0b}
+nav .navtitle{font-size:.73rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800;padding:8px 10px 12px}
+nav a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:650}
+nav a:hover,nav a.active{background:#eaf3f8;color:var(--blue)}nav a span{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#e4eef4;color:var(--blue);font-size:.75rem}
+main{min-width:0}.intro-card,.section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 24px #17324b08;margin-bottom:22px}
+.intro-card{background:linear-gradient(135deg,#fff,#edf5f8)}.intro-card h2{margin:0 0 8px}.intro-card p{margin:0;color:var(--muted)}
+.section{scroll-margin-top:20px}.section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}.num{flex:0 0 42px;height:42px;border-radius:13px;background:#e5f0f5;color:var(--blue);font-weight:850;display:grid;place-items:center}.section h2{margin:0;font-size:1.55rem;line-height:1.2}.section-head p{margin:6px 0 0;color:var(--muted);font-size:.94rem}
+.node-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.node{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff;text-align:left;cursor:pointer;transition:.18s;min-height:108px;color:var(--ink)}.node:hover{transform:translateY(-2px);box-shadow:0 8px 20px #102a4314;border-color:#9bbccc}.node strong{display:block;margin-bottom:5px}.node small{color:var(--muted);display:block;font-size:.82rem}.node .tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:800}
+.detail{display:none;margin-top:14px;border-radius:14px;background:#edf5f8;border-left:4px solid var(--teal);padding:16px}.detail.show{display:block}.detail h3{margin:0 0 5px}.detail p{margin:0;color:#425b6c}
+.central{background:var(--navy);color:white;border-radius:15px;padding:18px;text-align:center;font-weight:850;letter-spacing:.04em;margin-bottom:14px}.branch-title{font-weight:850;color:var(--blue);margin:16px 0 9px}.branch{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fbfdfe}.branch ul{margin:8px 0 0;padding-left:20px}.branch li{padding:3px 0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.branch.blue{background:#edf5fa}.branch.green{background:#edf7f1}.branch.gold{background:#fff7e9}.branch.purple{background:#f4f0fa}.branch.coral{background:#fff1ed}
+.mindmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.mindmap .branch:last-child{grid-column:1/-1}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}.flow span{background:#eaf2f6;border:1px solid #d5e3eb;padding:9px 12px;border-radius:10px;font-weight:700;font-size:.85rem}.flow b{color:var(--teal)}
+.formula{font-family:Georgia,serif;font-size:1.15rem;background:#fff;border:1px dashed #b8cbd7;padding:10px;border-radius:10px;text-align:center;margin:8px 0}.note{background:#fff8e9;border:1px solid #f0dfb8;border-radius:12px;padding:14px;color:#654c20;font-size:.9rem;margin-top:14px}
+.metric-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.metric{background:var(--navy);color:white;border-radius:14px;padding:17px;text-align:center}.metric strong{display:block;font-size:1.8rem;color:#f4c66b}.metric small{color:#dce8f0}
+.references li{margin:10px 0;overflow-wrap:anywhere}.references a{color:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 35px}
+.searchbox{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;margin:0 0 14px;background:white}
+.progress{height:5px;background:#e5edf2;border-radius:99px;overflow:hidden;margin-top:15px}.progress div{height:100%;width:0;background:var(--teal);transition:width .2s}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;display:flex;overflow:auto;gap:3px;align-items:center}nav .navtitle{display:none}nav a{white-space:nowrap}.node-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.node-grid,.two-col,.mindmap,.metric-row{grid-template-columns:1fr}.mindmap .branch:last-child{grid-column:auto}.hero{padding-top:30px}.section h2{font-size:1.3rem}}
+@media print{nav,.hero-actions,.searchbox,.btn{display:none!important}.layout{display:block;padding:0}.section,.intro-card{box-shadow:none;break-inside:avoid}.detail{display:block!important}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><div class="brand">Universidad · Unidad 4</div><div class="pill">Proyecto interactivo de aprendizaje</div></div>
+ <div class="hero">
+  <div class="eyebrow">Logística · Almacenamiento · Aprovisionamiento</div>
+  <h1>Gestión de almacenes y cadena de suministro</h1>
+  <p>Un recorrido visual por los sistemas de almacenamiento, la distribución interna, el aprovisionamiento estratégico, las políticas de inventario y la función logística de transporte.</p>
+  <div class="hero-actions"><a class="btn primary" href="#mapa1">Explorar los mapas ↓</a><button class="btn ghost" onclick="window.print()">Imprimir / guardar PDF</button></div>
+ </div>
+</header>
+<div class="layout">
+<nav aria-label="Navegación principal">
+ <div class="navtitle">Contenido</div>
+ <a href="#inicio" class="active"><span>⌂</span>Inicio</a>
+ <a href="#mapa1"><span>01</span>Tipos de almacén</a>
+ <a href="#mapa2"><span>02</span>Organización interna</a>
+ <a href="#mapa3"><span>03</span>Aprovisionamiento</a>
+ <a href="#mapa4"><span>04</span>EOQ y (q, R)</a>
+ <a href="#mapa5"><span>05</span>Transporte y COVID-19</a>
+ <a href="#mapa6"><span>06</span>Compras y materiales</a>
+ <a href="#referencias"><span>R</span>Referencias</a>
+</nav>
+<main>
+<section class="intro-card" id="inicio">
+ <h2>Cómo utilizar este sitio</h2>
+ <p>Selecciona las tarjetas para desplegar explicaciones. Cada sección funciona como un mapa temático: los conceptos principales se agrupan por ramas y las flechas muestran la secuencia o relación entre ellos.</p>
+ <div class="progress"><div id="progressbar"></div></div>
+ <small id="progresslabel" style="color:var(--muted)">0 de 6 secciones exploradas</small>
+</section>
+
+<section class="section" id="mapa1">
+ <div class="section-head"><div class="num">01</div><div><h2>Doce tipos de almacenamiento</h2><p>Clasificación de sistemas de almacenamiento presentada por High Logistics Review (2015).</p></div></div>
+ <div class="central">SISTEMAS DE ALMACENAMIENTO</div>
+ <input class="searchbox" id="storageSearch" placeholder="Buscar un sistema de almacenamiento…" oninput="filterStorage()">
+ <div class="node-grid" id="storageGrid">
+  <button class="node" data-key="apilado a piso estibas"><span class="tag">Sistema 01</span><strong>Apilado a piso</strong><small>Estibas colocadas unas sobre otras sin estantería.</small></button>
+  <button class="node" data-key="selectivo"><span class="tag">Sistema 02</span><strong>Selectivo</strong><small>Acceso directo y unitario a cada estiba.</small></button>
+  <button class="node" data-key="doble profundidad"><span class="tag">Sistema 03</span><strong>Doble profundidad</strong><small>Acceso a dos estibas por cada frente de pasillo.</small></button>
+  <button class="node" data-key="compacto drive in drive thru"><span class="tag">Sistema 04</span><strong>Compacto</strong><small>Almacenaje por acumulación; aprovecha superficie y altura.</small></button>
+  <button class="node" data-key="push back carros lifo"><span class="tag">Sistema 05</span><strong>Push Back</strong><small>Carros deslizantes; hasta cuatro estibas en fondo por nivel.</small></button>
+  <button class="node" data-key="dinamico rodillos fifo gravedad"><span class="tag">Sistema 06</span><strong>Dinámico</strong><small>Rodillos inclinados y desplazamiento por gravedad; FIFO.</small></button>
+  <button class="node" data-key="cantilever cantiléver largos pesados"><span class="tag">Sistema 07</span><strong>Cantiléver</strong><small>Brazos con frente libre para artículos largos y pesados.</small></button>
+  <button class="node" data-key="entrepisos picking niveles"><span class="tag">Sistema 08</span><strong>Entrepisos</strong><small>Varios niveles para recorridos de operadores de picking.</small></button>
+  <button class="node" data-key="autoportante estanterias estructura edificio"><span class="tag">Sistema 09</span><strong>Autoportante</strong><small>Las estanterías forman parte de la estructura del edificio.</small></button>
+  <button class="node" data-key="contenedores metalicos abatibles colapsibles apilables"><span class="tag">Sistema 10</span><strong>Contenedores metálicos</strong><small>Contenedores abatibles, colapsibles o autoapilables.</small></button>
+  <button class="node" data-key="estibas apilables geometria llantas rollos"><span class="tag">Sistema 11</span><strong>Estibas apilables</strong><small>Diseñadas para cargas de geometría difícil de almacenar.</small></button>
+  <button class="node" data-key="sistemas automaticos mini load as rs conveyors"><span class="tag">Sistema 12</span><strong>Sistemas automáticos</strong><small>Mini Load para cajas y AS/RS para estibas.</small></button>
+ </div>
+ <div class="detail" id="storageDetail"><h3 id="storageTitle"></h3><p id="storageText"></p></div>
+ <div class="note">Fuente cotejada: High Logistics Review, edición 8, septiembre de 2015, tema central “Sistemas de almacenamiento de mercancías en centros de distribución”, pp. 3–10. Las tarjetas muestran los 12 sistemas en el mismo orden de la publicación y resumen sus descripciones y aplicaciones.</div>
+</section>
+
+<section class="section" id="mapa2">
+ <div class="section-head"><div class="num">02</div><div><h2>Principios y distribución interna del almacén</h2><p>Modelo de estructura organizacional: principios que guían la operación y etapas del flujo interno.</p></div></div>
+ <div class="central">GESTIÓN INTERNA DEL ALMACÉN</div>
+ <div class="two-col">
+  <div class="branch blue"><div class="branch-title">A · Métodos de almacenamiento (U4R5)</div><ul>
+   <li><b>Gestión de ubicación:</b> un planificador asigna posiciones, reorganiza pallets y anticipa espacio para nuevas recepciones.</li>
+   <li><b>Clasificación por rotación:</b> los artículos de alta rotación se sitúan cerca del despacho y los de baja rotación en zonas más alejadas.</li>
+   <li><b>Prioridad visual y características especiales:</b> considerar productos peligrosos, voluminosos, costosos o que requieren temperatura controlada.</li>
+   <li><b>Sistemas mixtos:</b> combinar estructuras de almacenamiento según las necesidades.</li>
+   <li><b>Identificación y trazabilidad:</b> señalizar zonas y asignar códigos únicos a ubicaciones y mercancías.</li>
+  </ul></div>
+  <div class="branch green"><div class="branch-title">B · Factores que condicionan el almacén</div><ul>
+   <li>Espacio disponible.</li><li>Tipos y características de los materiales.</li>
+   <li>Número de artículos.</li><li>Velocidad de atención de pedidos.</li>
+   <li>Tipo de embalaje.</li><li>Compatibilidad y protección de productos.</li>
+   <li>Equipo de manejo y disposición de andenes.</li>
+  </ul></div>
+ </div>
+ <div class="branch gold" style="margin-top:14px"><div class="branch-title">C · Zonas de distribución interna (U4R4)</div>
+  <div class="node-grid">
+   <div class="node" style="cursor:default"><strong>Descarga</strong><small>Recibe mercancía de proveedores y devoluciones de clientes. Cuenta con muelles internos y rampas de carga.</small></div>
+   <div class="node" style="cursor:default"><strong>Control de entrada</strong><small>Verifica que lo recibido coincida con pedidos y documentos; puede comprobar cantidades, estado y calidad.</small></div>
+   <div class="node" style="cursor:default"><strong>Envasado o reenvasado</strong><small>Cambia embalajes, reemplaza paletas o etiqueta cargas según requisitos operativos, de salubridad o etiquetado.</small></div>
+   <div class="node" style="cursor:default"><strong>Cuarentena</strong><small>Aísla productos pendientes de análisis o controles antes de autorizar su almacenamiento o manipulación.</small></div>
+   <div class="node" style="cursor:default"><strong>Almacenamiento</strong><small>Conserva productos hasta su envío. Incluye stock de reserva o en masa y área de picking.</small></div>
+   <div class="node" style="cursor:default"><strong>Consolidación</strong><small>Agrupa mercancías o pedidos para organizar su salida y facilitar el transporte.</small></div>
+   <div class="node" style="cursor:default"><strong>Embalaje</strong><small>Prepara y protege la mercancía para el despacho y el proceso de envío.</small></div>
+   <div class="node" style="cursor:default"><strong>Control de salida</strong><small>Confirma que la mercancía corresponde a los pedidos; revisa etiquetas, códigos, sellos y documentación.</small></div>
+   <div class="node" style="cursor:default"><strong>Espera</strong><small>Área temporal para acomodar la mercancía según la plataforma del vehículo y atender cambios de horario, tráfico o transporte.</small></div>
+   <div class="node" style="cursor:default"><strong>Técnica</strong><small>Puede incluir carga de baterías, mantenimiento de carretillas, almacenamiento de equipos defectuosos y control de temperatura.</small></div>
+   <div class="node" style="cursor:default"><strong>Administrativa</strong><small>Espacio para responsables del almacén, gestión documental, coordinación de envíos y atención a transportistas.</small></div>
+   <div class="node" style="cursor:default"><strong>Servicios</strong><small>Vestuario, baños, comedores, descanso y salas de reunión para el personal.</small></div>
+  </div>
+ </div>
+ <div class="flow"><span>Descarga</span><b>→</b><span>Control de entrada</span><b>→</b><span>Envasado / cuarentena</span><b>→</b><span>Almacenamiento</span></div>
+ <div class="flow"><span>Picking</span><b>→</b><span>Consolidación</span><b>→</b><span>Embalaje</span><b>→</b><span>Control de salida</span><b>→</b><span>Espera y carga</span></div>
+ <div class="note">La secuencia puede variar según el tipo de mercancía y la operación. Las zonas técnica, administrativa y de servicios apoyan el funcionamiento general del almacén.</div>
+</section>
+
+<section class="section" id="mapa3">
+ <div class="section-head"><div class="num">03</div><div><h2>Mapa mental: aprovisionamiento estratégico</h2><p>Veinte ideas organizadas en cinco ramas a partir del artículo de Aguilar Rascón, Posada Vázquez y Soto Sevilla (2012).</p></div></div>
+ <div class="central">LOGÍSTICA Y APROVISIONAMIENTO EN LA CADENA DE VALOR</div>
+ <div class="mindmap">
+  <div class="branch blue"><div class="branch-title">1 · Logística y cadena de valor</div><ol>
+   <li>La logística puede generar eficiencia operativa y ventajas competitivas.</li>
+   <li>Coordina transporte, almacenamiento e información.</li>
+   <li>Conecta el punto de origen con el punto de consumo.</li>
+   <li>La cadena de abastecimiento integra procesos desde proveedores hasta el usuario final.</li>
+  </ol></div>
+  <div class="branch green"><div class="branch-title">2 · Aprovisionamiento</div><ol start="5">
+   <li>Definir qué elementos se deben comprar.</li>
+   <li>Seleccionar uno o varios proveedores.</li>
+   <li>Determinar cantidades necesarias.</li>
+   <li>Establecer cuándo y con qué frecuencia comprar.</li>
+  </ol></div>
+  <div class="branch gold"><div class="branch-title">3 · Planificación y producción</div><ol start="9">
+   <li>La cadena de suministro comprende provisión, producción y distribución.</li>
+   <li>El sistema PUSH se apoya en previsiones y planificación anticipada.</li>
+   <li>El sistema PULL responde a necesidades y señales de consumo o producción.</li>
+   <li>MRP calcula requerimientos de materiales a partir del plan maestro.</li>
+  </ol></div>
+  <div class="branch purple"><div class="branch-title">4 · Inventarios y control</div><ol start="13">
+   <li>El inventario ayuda a mantener un flujo regular de procesos.</li>
+   <li>Un nivel excesivo puede generar desperdicios y pérdidas.</li>
+   <li>Un nivel demasiado bajo aumenta el riesgo de desabasto.</li>
+   <li>Kanban utiliza señales o tarjetas para sincronizar procesos.</li>
+  </ol></div>
+  <div class="branch coral"><div class="branch-title">5 · Competitividad y gestión</div><ol start="17">
+   <li>El modelo ABC asigna distintos niveles de control según el valor e importancia de las existencias.</li>
+   <li>Las prioridades competitivas incluyen costos, calidad, plazo de entrega y flexibilidad.</li>
+   <li>La coordinación de materiales, procesos, tecnologías y proveedores es clave para aplicar los sistemas.</li>
+   <li>La planificación del aprovisionamiento contribuye a una gestión eficiente de la cadena de valor.</li>
+  </ol></div>
+ </div>
+ <div class="note">El artículo consultado se centra expresamente en los sistemas PUSH y PULL, el aprovisionamiento y el método ABC como parte de la planeación estratégica. Las ideas están sintetizadas y parafraseadas, no son citas textuales.</div>
+</section>
+
+<section class="section" id="mapa4">
+ <div class="section-head"><div class="num">04</div><div><h2>Políticas de inventario: EOQ y revisión continua (q, R)</h2><p>Aplicación a materiales de acero para construcción, considerando demanda, variabilidad y tiempos de suministro.</p></div></div>
+ <div class="central">POLÍTICA DE CONTROL DE INVENTARIOS</div>
+ <div class="two-col">
+  <div class="branch blue"><div class="branch-title">Modelo EOQ · Lote económico</div>
+   <p>Modelo determinístico que calcula la cantidad de pedido que equilibra el costo de ordenar y el costo de mantener inventario, bajo sus supuestos clásicos.</p>
+   <div class="formula">Q* = √(2KD / h)</div>
+   <ul><li><b>Q*:</b> cantidad económica de pedido.</li><li><b>K:</b> costo por ordenar.</li><li><b>D:</b> demanda del periodo.</li><li><b>h:</b> costo de mantener una unidad por periodo.</li></ul>
+   <p><b>Decisión:</b> cuánto pedir para minimizar los costos relevantes del inventario.</p>
+  </div>
+  <div class="branch green"><div class="branch-title">Modelo (q, R) · Revisión continua</div>
+   <p>Se monitorea continuamente la posición del inventario. Cuando alcanza el punto de reorden R, se emite un pedido de tamaño q.</p>
+   <div class="formula">R = d̄L + z · σ<sub>L</sub></div>
+   <ul><li><b>q:</b> cantidad solicitada por pedido.</li><li><b>R:</b> punto de reorden.</li><li><b>d̄L:</b> demanda promedio durante el tiempo de suministro.</li><li><b>z:</b> factor asociado al nivel de servicio.</li><li><b>σL:</b> desviación estándar de la demanda durante el suministro.</li></ul>
+   <p><b>Decisión:</b> cuánto pedir y en qué momento activar el pedido.</p>
+  </div>
+ </div>
+ <div class="branch gold" style="margin-top:14px"><div class="branch-title">Secuencia para establecer la política</div>
+  <div class="flow"><span>Historial de demanda</span><b>→</b><span>Demanda promedio y variabilidad</span><b>→</b><span>Tiempo de suministro</span></div>
+  <div class="flow"><span>Evaluar incertidumbre</span><b>→</b><span>Seleccionar modelo</span><b>→</b><span>Definir q y/o R</span></div>
+  <p>La selección del modelo debe responder al comportamiento real de la demanda y a los tiempos de reabastecimiento. No debe utilizarse un umbral de variabilidad como regla universal sin verificar el criterio específico del estudio.</p>
+ </div>
+ <div class="metric-row"><div class="metric"><strong>30%</strong><small>Ahorro reportado en costos logísticos totales</small></div><div class="metric"><strong>69% → 90.4%</strong><small>Incremento reportado del nivel de servicio</small></div></div>
+ <div class="note">Resultados reportados por Contreras Juárez et al. (2018) para la aplicación estudiada. No representan una garantía de ahorro para cualquier empresa.</div>
+</section>
+
+<section class="section" id="mapa5">
+ <div class="section-head"><div class="num">05</div><div><h2>Función logística de transporte ante la COVID-19</h2><p>Síntesis aplicada a la cadena de suministro a partir de Palomino Alonso (2021).</p></div></div>
+ <div class="central">TRANSPORTE Y CONTINUIDAD DE LA CADENA DE SUMINISTRO</div>
+ <div class="branch blue"><div class="branch-title">1 · Función del transporte</div><p>Vincula proveedores, instalaciones de almacenamiento, centros de distribución y clientes mediante el movimiento físico de productos. Su desempeño influye en disponibilidad, tiempos de entrega y continuidad del flujo.</p></div>
+ <div class="two-col" style="margin-top:13px">
+  <div class="branch green"><div class="branch-title">2 · Planificación y coordinación</div><ul><li>Programación de rutas y entregas.</li><li>Coordinación con proveedores y almacenes.</li><li>Seguimiento de tiempos y cumplimiento.</li><li>Intercambio de información entre áreas.</li></ul></div>
+  <div class="branch gold"><div class="branch-title">3 · Riesgos expuestos por la crisis</div><ul><li>Interrupciones en el abastecimiento.</li><li>Restricciones operativas y de movilidad.</li><li>Retrasos y cambios en la disponibilidad.</li><li>Necesidad de revisar planes de contingencia.</li></ul></div>
+  <div class="branch purple"><div class="branch-title">4 · Respuesta y adaptación</div><ul><li>Ajustar programación y rutas.</li><li>Coordinar transporte con compras y almacenamiento.</li><li>Priorizar suministros críticos según necesidades.</li><li>Monitorear incidencias y alternativas operativas.</li></ul></div>
+  <div class="branch coral"><div class="branch-title">5 · Resultado esperado</div><ul><li>Mayor capacidad de respuesta.</li><li>Continuidad del abastecimiento.</li><li>Mejor coordinación de la cadena.</li><li>Atención más confiable al consumidor.</li></ul></div>
+ </div>
+ <div class="flow"><span>Proveedor</span><b>→</b><span>Transporte</span><b>→</b><span>Almacén</span><b>→</b><span>Distribución</span><b>→</b><span>Cliente</span></div>
+ <div class="note">Alcance de la fuente: el repositorio de la Universidad de Lima resume los hallazgos de Palomino Alonso en categorías como compras, almacenamiento, distribución, abastecimiento y aspectos generales. El esquema de transporte aquí presentado desarrolla esas relaciones como una aplicación logística; no se atribuyen al documento recomendaciones textuales que no se hayan verificado.</div>
+</section>
+
+<section class="section" id="mapa6">
+ <div class="section-head"><div class="num">06</div><div><h2>Compras, almacenamiento y manejo de materiales</h2><p>Integración de las funciones que mantienen disponible y controlado el flujo físico de mercancías.</p></div></div>
+ <div class="central">GESTIÓN INTEGRAL DEL ALMACÉN</div>
+ <div class="two-col">
+  <div class="branch blue"><div class="branch-title">A · Ciclo de compras (U4R5)</div><ol><li><b>Solicitud de compra:</b> el área que detecta la necesidad envía una solicitud interna.</li><li><b>Evaluación y selección:</b> compras analiza ofertas y elige proveedor según condiciones económicas, crédito y calidad.</li><li><b>Negociación:</b> comprador y proveedor acuerdan condiciones.</li><li><b>Seguimiento del pedido:</b> se monitorea preparación y plazo de entrega.</li><li><b>Recepción de mercancía:</b> se cuentan e inspeccionan cantidades y calidad; si hay diferencias se documentan.</li><li><b>Recepción de factura:</b> se recibe el documento que acredita la compraventa y detalla productos y precios.</li></ol></div>
+  <div class="branch green"><div class="branch-title">B · Sistemas de almacenamiento y stocks (U4R5)</div><ul><li><b>Gestión de ubicación:</b> asignación y reorganización de posiciones.</li><li><b>Rotación:</b> FIFO, LIFO y FEFO según el producto.</li><li><b>Clasificación ABC:</b> A concentra mayor proporción de movimientos/valor; B nivel intermedio; C menor proporción.</li><li><b>Identificación:</b> zonas señalizadas y ubicaciones codificadas.</li><li><b>Trazabilidad:</b> identificación única para seguir cada artículo.</li><li><b>Layout:</b> disposición de áreas, pallets, andenes y equipos.</li></ul></div>
+ </div>
+ <div class="branch gold" style="margin-top:14px"><div class="branch-title">C · Manejo de materiales y seguridad</div><div class="node-grid">
+  <div class="node" style="cursor:default"><strong>Montacargas</strong><small>Elevación y traslado de pallets o cargas.</small></div>
+  <div class="node" style="cursor:default"><strong>Transpaletas</strong><small>Movimiento de cargas paletizadas a corta distancia.</small></div>
+  <div class="node" style="cursor:default"><strong>Bandas transportadoras</strong><small>Desplazamiento continuo entre áreas.</small></div>
+  <div class="node" style="cursor:default"><strong>Grúas y polipastos</strong><small>Manipulación de cargas pesadas o voluminosas.</small></div>
+  <div class="node" style="cursor:default"><strong>Carros y contenedores</strong><small>Traslado interno y agrupación de mercancías.</small></div>
+  <div class="node" style="cursor:default"><strong>Equipos automatizados</strong><small>Movimiento, clasificación y almacenamiento automatizado.</small></div>
+ </div></div>
+ <div class="branch coral" style="margin-top:14px"><div class="branch-title">D · Seguridad según NOM-006-STPS-2014 (U4R5)</div><div class="two-col"><div><b>Responsabilidades del empleador</b><ul><li>Plan de revisión y mantenimiento de maquinaria.</li><li>Procedimientos de operación y mantenimiento.</li><li>Equipo de protección personal y capacitación.</li><li>Registros de mantenimiento y seguimiento de salud.</li></ul></div><div><b>Responsabilidades del empleado</b><ul><li>Cumplir medidas de seguridad.</li><li>Reportar condiciones inseguras.</li><li>Usar equipo de protección.</li><li>Operar equipos de forma segura y mantener orden.</li><li>Participar en capacitación y exámenes requeridos.</li></ul></div></div></div>
+ <div class="branch purple" style="margin-top:14px"><div class="branch-title">E · Costos que deben controlarse</div><ul><li>Adquisición de productos.</li><li>Emisión de pedidos: transporte, papeleo y administración.</li><li>Almacenaje: mantenimiento de existencias y stock de seguridad.</li><li>Espacio: alquiler, amortización y gastos del edificio.</li><li>Instalaciones: estanterías y otros activos de almacenamiento.</li><li>Manipulación y transporte: recursos humanos y equipos como montacargas y máquinas de embalaje.</li></ul></div>
+ <div class="flow"><span>Solicitud</span><b>→</b><span>Selección de proveedor</span><b>→</b><span>Negociación</span><b>→</b><span>Seguimiento</span><b>→</b><span>Recepción</span><b>→</b><span>Factura</span></div>
+ <div class="flow"><span>Almacenamiento</span><b>→</b><span>Picking</span><b>→</b><span>Consolidación</span><b>→</b><span>Embalaje</span><b>→</b><span>Despacho</span></div>
+ <div class="branch purple"><b>Objetivo final</b><p>Reducir costos, aprovechar recursos, proteger los productos y garantizar la disponibilidad de mercancías para las operaciones y los clientes.</p></div>
+</section>
+
+<section class="section references" id="referencias">
+ <div class="section-head"><div class="num">R</div><div><h2>Referencias bibliográficas</h2><p>Fuentes complementarias de la actividad y material de consulta.</p></div></div>
+ <ol>
+  <li>Aguilar Rascón, O. C., Posada Vázquez, R., &amp; Soto Sevilla, M. S. (2012). El otro lado de la logística, una visión estratégica: tendencias del aprovisionamiento en las cadenas de valor para el desarrollo sostenible. <i>Revista del Centro de Investigación, 10</i>(38), 221–232. <a href="https://doi.org/10.26457/recein.v10i38.87" target="_blank" rel="noopener">https://doi.org/10.26457/recein.v10i38.87</a></li>
+  <li>Contreras Juárez, A., Zuñiga, C. A., Martínez Flores, J. L., &amp; Sánchez Partida, D. (2018). Gestión de políticas de inventario en el almacenamiento de materiales de acero para la construcción. <i>Revista Ingeniería Industrial, 17</i>(1), 5–22. <a href="https://doi.org/10.22320/S07179103/2018.01" target="_blank" rel="noopener">https://doi.org/10.22320/S07179103/2018.01</a></li>
+  <li>High Logistics Review. (2015, septiembre). <i>Sistemas de almacenamiento de mercancías en centros de distribución</i> (Edición 8, pp. 3–10).</li>
+  <li>Palomino Alonso, N. G. (2021). <i>COVID-19: un nuevo reto para la cadena de suministro</i> [Trabajo de investigación, Universidad de Lima]. <a href="https://hdl.handle.net/20.500.12724/14713" target="_blank" rel="noopener">https://hdl.handle.net/20.500.12724/14713</a></li>
+  <li>Universidad Autónoma de Guadalajara. (s. f.). <i>U4R4: Distribución interna de la mercancía</i> [Recurso interactivo de la Unidad 4].</li>
+  <li>Universidad Autónoma de Guadalajara. (s. f.). <i>U4R5: Layout de almacén, plan de la red logística, pronósticos, stocks, compras, almacenamiento y materiales</i> [Lectura de la Unidad 4].</li>
+ </ol>
+</section>
+</main>
+</div>
+<footer>Proyecto académico · Unidad 4 · Gestión de almacenes y cadena de suministro</footer>
+<script>
+const descriptions = {
+"Apilado a piso":"Las estibas con producto se colocan unas encima de otras, sin estantería. Normalmente se operan con montacargas contrabalanceados. Aplicaciones: cementeras, embotelladoras, materias primas importadas y productos minerales.",
+"Selectivo":"Acceso directo y unitario a una estiba. Apropiado para alta variedad de referencias y baja cantidad de estibas por referencia. Aplicable a productores y comercializadores, materias primas y productos terminados.",
+"Doble profundidad":"Permite acceder a dos estibas por cada frente de pasillo. Maneja menor variedad y mayor cantidad de estibas por referencia; la revista señala un aumento de capacidad del 33 % respecto al selectivo. Puede requerir montacargas tipo doble reach.",
+"Compacto":"Almacenaje por acumulación que aprovecha superficie y altura. Adecuado para productos homogéneos, de baja rotación y muchas estibas por referencia. Elimina pasillos entre estanterías y puede configurarse como drive-in (un acceso) o drive-through (dos accesos).",
+"Push Back":"Sistema por acumulación que permite almacenar hasta cuatro estibas en fondo por nivel. Las estibas se apoyan sobre carros que se desplazan por carriles al empujar. Trabaja con lógica LIFO y se recomienda para productos de rotación media, con dos o más paletas por referencia.",
+"Dinámico":"Las estanterías incorporan caminos de rodillos con pendiente; las estibas se desplazan por gravedad y a velocidad controlada. La revista destaca la rotación FIFO, ahorro de espacio y tiempo de manipulación y buen control del stock. Es idóneo para perecederos y aplicable a otros sectores.",
+"Cantiléver":"Sistema para almacenar artículos largos y pesados. Tiene un frente libre que facilita el manejo. La revista menciona ferreterías y muebles como aplicaciones.",
+"Entrepisos":"Sistemas de varios niveles para el recorrido de operadores de picking cuando hay muchas referencias y pedidos, pero pocas unidades por referencia y pedido. Pueden combinarse con conveyors o carritos de transporte.",
+"Autoportante":"Las propias estanterías forman parte de la estructura constructiva del edificio y soportan cargas de mercancía, elementos de construcción y fuerzas externas. Permite almacenaje a gran altura y puede utilizar sistemas convencionales o automáticos.",
+"Contenedores metálicos":"Estructuras metálicas para artículos que no están empacados en cajas. Pueden ser abatibles, colapsibles —ocupan menos espacio cuando están vacíos— o autoapilables. Aplicaciones: materiales en proceso, autopartes y plásticos.",
+"Estibas apilables":"Diseñadas especialmente para cargas con geometrías difíciles de almacenar mediante otros sistemas. Facilitan el almacenamiento de las propias estibas cuando no se utilizan. Aplicaciones: llantas, material de empaque y rollos de tela.",
+"Sistemas automáticos":"El producto se desplaza hacia los operadores de selección y preparación mediante conveyors. Se utilizan sistemas Mini Load para el movimiento de cajas y AS/RS cuando se trata de estibas. Apropiados para operaciones con muchas referencias y pedidos y altas exigencias de nivel de entrega."
+};
+document.querySelectorAll('#storageGrid .node').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const title=btn.querySelector('strong').textContent;
+  document.getElementById('storageTitle').textContent=title;
+  document.getElementById('storageText').textContent=descriptions[title]||btn.querySelector('small').textContent;
+  document.getElementById('storageDetail').classList.add('show');
+ });
+});
+function filterStorage(){
+ const q=document.getElementById('storageSearch').value.toLowerCase().trim();
+ document.querySelectorAll('#storageGrid .node').forEach(n=>n.style.display=(n.innerText+' '+n.dataset.key).toLowerCase().includes(q)?'block':'none');
+}
+const sections=[...document.querySelectorAll('main .section')];
+const links=[...document.querySelectorAll('nav a[href^="#"]')];
+const seen=new Set();
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting){
+  if(e.target.id.startsWith('mapa'))seen.add(e.target.id);
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  document.getElementById('progressbar').style.width=(seen.size/6*100)+'%';
+  document.getElementById('progresslabel').textContent=seen.size+' de 6 secciones exploradas';
+ }});
+},{rootMargin:'-20% 0px -65% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
